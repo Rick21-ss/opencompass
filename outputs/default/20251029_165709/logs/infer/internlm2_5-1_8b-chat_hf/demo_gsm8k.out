@@ -1,43 +1,0 @@
-10/29 16:57:11 - OpenCompass - INFO - Task [internlm2_5-1_8b-chat_hf/demo_gsm8k]
-/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/threadpoolctl.py:1226: RuntimeWarning: 
-Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at
-the same time. Both libraries are known to be incompatible and this
-can cause random crashes or deadlocks on Linux when loaded in the
-same Python program.
-Using threadpoolctl may cause crashes or deadlocks. For more
-information and possible workarounds, please see
-    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md
-
-  warnings.warn(msg, RuntimeWarning)
-/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
-  import pkg_resources
-A new version of the following files was downloaded from https://huggingface.co/internlm/internlm2_5-1_8b-chat:
-- tokenization_internlm2.py
-. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
-`torch_dtype` is deprecated! Use `dtype` instead!
-A new version of the following files was downloaded from https://huggingface.co/internlm/internlm2_5-1_8b-chat:
-- modeling_internlm2.py
-. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
-Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [06:44<06:44, 404.33s/it]Fetching 2 files: 100%|██████████| 2/2 [06:45<00:00, 167.44s/it]Fetching 2 files: 100%|██████████| 2/2 [06:45<00:00, 202.97s/it]
-Traceback (most recent call last):
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_infer.py", line 162, in <module>
-    inferencer.run()
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_infer.py", line 74, in run
-    self.model = build_model_from_cfg(model_cfg)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/utils/build.py", line 24, in build_model_from_cfg
-    return MODELS.build(model_cfg)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/mmengine/registry/registry.py", line 570, in build
-    return self.build_func(cfg, *args, **kwargs, registry=self)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/mmengine/registry/build_functions.py", line 121, in build_from_cfg
-    obj = obj_cls(**args)  # type: ignore
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/models/huggingface_above_v4_33.py", line 178, in __init__
-    self._load_model(path=path, kwargs=model_kwargs, peft_path=peft_path, peft_kwargs=peft_kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/models/huggingface_above_v4_33.py", line 232, in _load_model
-    self.model = AutoModelForCausalLM.from_pretrained(path, **model_kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 597, in from_pretrained
-    return model_class.from_pretrained(
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
-    return func(*args, **kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4971, in from_pretrained
-    model = cls(config, *model_args, **model_kwargs)
-TypeError: InternLM2ForCausalLM.__init__() got an unexpected keyword argument 'device'

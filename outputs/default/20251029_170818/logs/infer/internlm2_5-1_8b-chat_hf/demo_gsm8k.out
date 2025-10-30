@@ -1,59 +1,0 @@
-10/29 17:08:20 - OpenCompass - INFO - Task [internlm2_5-1_8b-chat_hf/demo_gsm8k]
-/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/threadpoolctl.py:1226: RuntimeWarning: 
-Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at
-the same time. Both libraries are known to be incompatible and this
-can cause random crashes or deadlocks on Linux when loaded in the
-same Python program.
-Using threadpoolctl may cause crashes or deadlocks. For more
-information and possible workarounds, please see
-    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md
-
-  warnings.warn(msg, RuntimeWarning)
-/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
-  import pkg_resources
-`torch_dtype` is deprecated! Use `dtype` instead!
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.82s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.71s/it]
-10/29 17:08:44 - OpenCompass - INFO - using stop words: ['</s>', '<|im_end|>']
-10/29 17:08:46 - OpenCompass - INFO - Try to load the data from /Users/shuishui/.cache/opencompass/./data/gsm8k/
-Map:   0%|          | 0/7473 [00:00<?, ? examples/s]Map:  54%|█████▍    | 4032/7473 [00:00<00:00, 40094.72 examples/s]Map: 100%|██████████| 7473/7473 [00:00<00:00, 39202.04 examples/s]
-Map:   0%|          | 0/1319 [00:00<?, ? examples/s]Map: 100%|██████████| 1319/1319 [00:00<00:00, 38602.02 examples/s]
-10/29 17:08:46 - OpenCompass - INFO - Start inferencing [internlm2_5-1_8b-chat_hf/demo_gsm8k]
-[2025-10-29 17:08:46,696] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
-[2025-10-29 17:08:46,697] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
-  0%|          | 0/64 [00:00<?, ?it/s]10/29 17:08:46 - OpenCompass - INFO - Generation Args of Huggingface: 
-10/29 17:08:46 - OpenCompass - INFO - {'stopping_criteria': [<opencompass.models.huggingface_above_v4_33._get_stopping_criteria.<locals>.MultiTokenEOSCriteria object at 0x1daee9d80>], 'max_new_tokens': 512, 'pad_token_id': 2}
-  0%|          | 0/64 [00:00<?, ?it/s]
-Traceback (most recent call last):
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_infer.py", line 162, in <module>
-    inferencer.run()
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_infer.py", line 90, in run
-    self._inference()
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_infer.py", line 135, in _inference
-    inferencer.inference(retriever,
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/openicl/icl_inferencer/icl_gen_inferencer.py", line 153, in inference
-    results = self.model.generate_from_template(
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/models/base.py", line 201, in generate_from_template
-    return self.generate(inputs, max_out_len=max_out_len, **kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/models/huggingface_above_v4_33.py", line 481, in generate
-    outputs = self.model.generate(**tokens, **generation_kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
-    return func(*args, **kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/generation/utils.py", line 2564, in generate
-    result = decoding_method(
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/generation/utils.py", line 2784, in _sample
-    outputs = self(**model_inputs, return_dict=True)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/Users/shuishui/.cache/huggingface/modules/transformers_modules/internlm/internlm2_5_hyphen_1_8b_hyphen_chat/57dcbc5455bf050d27a80f0ebd7808387caa714d/modeling_internlm2.py", line 1212, in forward
-    outputs = self.model(
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/Users/shuishui/.cache/huggingface/modules/transformers_modules/internlm/internlm2_5_hyphen_1_8b_hyphen_chat/57dcbc5455bf050d27a80f0ebd7808387caa714d/modeling_internlm2.py", line 980, in forward
-    causal_mask = self._update_causal_mask(
-  File "/Users/shuishui/.cache/huggingface/modules/transformers_modules/internlm/internlm2_5_hyphen_1_8b_hyphen_chat/57dcbc5455bf050d27a80f0ebd7808387caa714d/modeling_internlm2.py", line 1105, in _update_causal_mask
-    causal_mask *= torch.arange(target_length, device=device) > cache_position.reshape(-1, 1)
-RuntimeError: The size of tensor a (1418) must match the size of tensor b (1417) at non-singleton dimension 0
