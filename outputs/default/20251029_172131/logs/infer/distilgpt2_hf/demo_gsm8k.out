@@ -1,0 +1,63 @@
+10/29 17:21:33 - OpenCompass - INFO - Task [distilgpt2_hf/demo_gsm8k]
+/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/threadpoolctl.py:1226: RuntimeWarning: 
+Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at
+the same time. Both libraries are known to be incompatible and this
+can cause random crashes or deadlocks on Linux when loaded in the
+same Python program.
+Using threadpoolctl may cause crashes or deadlocks. For more
+information and possible workarounds, please see
+    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md
+
+  warnings.warn(msg, RuntimeWarning)
+/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+10/29 17:21:39 - OpenCompass - WARNING - pad_token_id is not set for the tokenizer.
+10/29 17:21:40 - OpenCompass - WARNING - Using eos_token_id 50256 as pad_token_id.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/models/huggingface_above_v4_33.py", line 232, in _load_model
+    self.model = AutoModelForCausalLM.from_pretrained(path, **model_kwargs)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 5029, in from_pretrained
+    device_map = _get_device_map(model, device_map, max_memory, hf_quantizer, dtype, keep_in_fp32_regex)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 1370, in _get_device_map
+    check_tied_parameters_on_same_device(tied_params, device_map)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/accelerate/utils/modeling.py", line 546, in check_tied_parameters_on_same_device
+    tie_param_devices[param] = _get_param_device(param, device_map)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/accelerate/utils/modeling.py", line 528, in _get_param_device
+    return _get_param_device(parent_param, device_map)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/accelerate/utils/modeling.py", line 528, in _get_param_device
+    return _get_param_device(parent_param, device_map)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/accelerate/utils/modeling.py", line 526, in _get_param_device
+    raise ValueError(f"The `device_map` does not contain the module {param}.")
+ValueError: The `device_map` does not contain the module .
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_infer.py", line 162, in <module>
+    inferencer.run()
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_infer.py", line 74, in run
+    self.model = build_model_from_cfg(model_cfg)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/utils/build.py", line 24, in build_model_from_cfg
+    return MODELS.build(model_cfg)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/mmengine/registry/registry.py", line 570, in build
+    return self.build_func(cfg, *args, **kwargs, registry=self)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/mmengine/registry/build_functions.py", line 121, in build_from_cfg
+    obj = obj_cls(**args)  # type: ignore
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/models/huggingface_above_v4_33.py", line 534, in __init__
+    self._load_model(path=path, kwargs=model_kwargs, peft_path=peft_path, peft_kwargs=peft_kwargs)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/models/huggingface_above_v4_33.py", line 234, in _load_model
+    self.model = AutoModel.from_pretrained(path, **model_kwargs)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/transformers/modeling_utils.py", line 5379, in _load_pretrained_model
+    if device_map is not None and "disk" in device_map.values():
+AttributeError: 'list' object has no attribute 'values'
