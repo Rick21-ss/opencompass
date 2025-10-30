@@ -1,0 +1,27 @@
+/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/threadpoolctl.py:1226: RuntimeWarning: 
+Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at
+the same time. Both libraries are known to be incompatible and this
+can cause random crashes or deadlocks on Linux when loaded in the
+same Python program.
+Using threadpoolctl may cause crashes or deadlocks. For more
+information and possible workarounds, please see
+    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md
+
+  warnings.warn(msg, RuntimeWarning)
+/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+10/29 17:21:47 - OpenCompass - INFO - Try to load the data from /Users/shuishui/.cache/opencompass/./data/gsm8k/
+Map:   0%|          | 0/7473 [00:00<?, ? examples/s]Map:  52%|█████▏    | 3867/7473 [00:00<00:00, 37990.71 examples/s]Map: 100%|██████████| 7473/7473 [00:00<00:00, 38456.63 examples/s]
+Map:   0%|          | 0/1319 [00:00<?, ? examples/s]Map: 100%|██████████| 1319/1319 [00:00<00:00, 39482.49 examples/s]
+Parameter 'function'=<function OpenICLEvalTask._load_and_preprocess_test_data.<locals>.postprocess at 0x1dbe17640> of the transform datasets.arrow_dataset.Dataset._map_single couldn't be hashed properly, a random hash was used instead. Make sure your transforms and parameters are serializable with pickle or dill for the dataset fingerprinting and caching to work. If you reuse this transform, the caching mechanism will consider it to be different from the previous calls and recompute everything. This warning is only showed once. Subsequent hashing failures won't be showed.
+Map:   0%|          | 0/64 [00:00<?, ? examples/s]Map: 100%|██████████| 64/64 [00:00<00:00, 20323.70 examples/s]
+Traceback (most recent call last):
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_eval.py", line 467, in <module>
+    inferencer.run()
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_eval.py", line 89, in run
+    self._score()
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_eval.py", line 95, in _score
+    pred_dicts, pred_strs = self._load_predictions()
+  File "/Users/shuishui/opt/anaconda3/envs/opencompass/lib/python3.10/site-packages/opencompass/tasks/openicl_eval.py", line 141, in _load_predictions
+    raise FileNotFoundError(
+FileNotFoundError: Prediction files not found: neither outputs/default/20251029_172131/predictions/distilgpt2_hf/demo_gsm8k.json nor outputs/default/20251029_172131/predictions/distilgpt2_hf/demo_gsm8k_0.json exists
